@@ -1,0 +1,22 @@
+global:
+  environment: production
+  threshold: 1
+
+signatures:
+  - id: "CVE-2020-29583"
+    name: "Zyxel Hardcoded Credential"
+    type: "auth"
+    pattern: "(?i)user\\s+zyfuser"
+    description: "Detection of the 'zyfuser' account login attempt."
+
+  - id: "CVE-2019-8394"
+    name: "Zoho SDP File Upload"
+    type: "web"
+    pattern: "POST.*(/servlet/UploadServlet|/WorkOrder.do\\?module=common&action=uploadFile)"
+    description: "Unauthenticated file upload attempt in ManageEngine ServiceDesk Plus."
+
+  - id: "CVE-2020-10189"
+    name: "Zoho Desktop Central Deserialization"
+    type: "web"
+    pattern: "POST.*/mdm/enroll.*rO0AB"
+    description: "Java serialization header detected in MDM enrollment endpoint."
